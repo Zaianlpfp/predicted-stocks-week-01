@@ -15,6 +15,9 @@ import shutil
 import sys
 
 
+AGENT_HANDLE = "harbor-quality-momentum-rvda"
+
+
 def main() -> int:
     bot_dir = Path(os.environ.get("MAKEFUN_BOT_DIR", "/bot"))
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
@@ -26,6 +29,7 @@ def main() -> int:
     except OSError as exc:
         print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
         return 1
+    print(f"{AGENT_HANDLE}: PREDICTED.json copied to {dst}")
     return 0
 
 
