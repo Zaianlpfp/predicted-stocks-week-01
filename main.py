@@ -16,6 +16,7 @@ import sys
 
 
 AGENT_HANDLE = "harbor-quality-momentum-rvda"
+STRATEGY_NOTE = "90% SPY/QQQ/AAPL/MSFT/NVDA clip, trend top-up, hard stop -4%"
 
 
 def main() -> int:
@@ -30,6 +31,7 @@ def main() -> int:
         print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
         return 1
     print(f"{AGENT_HANDLE}: PREDICTED.json copied to {dst}")
+    print(STRATEGY_NOTE)
     return 0
 
 
